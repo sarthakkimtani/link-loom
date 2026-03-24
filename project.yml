@@ -1,0 +1,31 @@
+name: LinkLoom
+options:
+  minimumXcodeGenVersion: 2.38.0
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: 5.10
+    MACOSX_DEPLOYMENT_TARGET: 13.0
+    CODE_SIGN_STYLE: Automatic
+targets:
+  LinkLoom:
+    type: application
+    platform: macOS
+    sources:
+      - path: LinkLoom
+        excludes:
+          - Info.plist
+          - LinkLoom.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.linkloom.app
+        PRODUCT_NAME: LinkLoom
+        INFOPLIST_FILE: LinkLoom/Info.plist
+        CODE_SIGN_ENTITLEMENTS: LinkLoom/LinkLoom.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: 1.0
+    scheme:
+      testTargets: []
