@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		0CA5D072A0B833D3D8E57EE0 /* DefaultBrowserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C8BBBD7A4EEDDFE4BEDD9E /* DefaultBrowserService.swift */; };
 		17F935FCBD1B83A425FC2207 /* BrowserApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04D43E2EA15B3CA280039258 /* BrowserApp.swift */; };
+		2DD5BB322F7AC3FF006F988C /* LinkLoom.icon in Sources */ = {isa = PBXBuildFile; fileRef = 2D591BEA2F7AA5A000DEC719 /* LinkLoom.icon */; };
 		719E056EE1F9C981C4313073 /* URLDispatchCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A94E621BEED698E5F5A348 /* URLDispatchCoordinator.swift */; };
 		9A2C3BFA1DD7CA4D23B4D618 /* LinkLoomApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F72FE4F3DC2969BC5907B08A /* LinkLoomApp.swift */; };
 		A3F7DAA80EF1DFCD05E7F6DC /* DecisionSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 477D7E02A0B21F8F2D843742 /* DecisionSheetView.swift */; };
@@ -18,8 +19,9 @@
 
 /* Begin PBXFileReference section */
 		04D43E2EA15B3CA280039258 /* BrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserApp.swift; sourceTree = "<group>"; };
-		0ECE63E0D465D5DF4EDCD0D8 /* LinkLoom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LinkLoom.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		20A94E621BEED698E5F5A348 /* URLDispatchCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLDispatchCoordinator.swift; sourceTree = "<group>"; };
+		2D591BEA2F7AA5A000DEC719 /* LinkLoom.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = LinkLoom.icon; sourceTree = "<group>"; };
+		2DD5BB312F7AC2D3006F988C /* LinkLoom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = LinkLoom.app; path = /Users/sarthak/Development/Apple/LinkLoom/build/Debug/LinkLoom.app; sourceTree = "<absolute>"; };
 		3FAACED034097E9992200F02 /* BrowserLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserLauncher.swift; sourceTree = "<group>"; };
 		477D7E02A0B21F8F2D843742 /* DecisionSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecisionSheetView.swift; sourceTree = "<group>"; };
 		5788A5F1CE755A51120077E8 /* BrowserDiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserDiscoveryService.swift; sourceTree = "<group>"; };
@@ -43,6 +45,7 @@
 				D57302292C5D15B8FEC3E8C6 /* Core */,
 				30B6DF2CA25859BB407654E4 /* Models */,
 				7FE4E6D9FD2C91991DB3A2FF /* UI */,
+				2D591BEA2F7AA5A000DEC719 /* LinkLoom.icon */,
 			);
 			path = LinkLoom;
 			sourceTree = "<group>";
@@ -53,14 +56,6 @@
 				477D7E02A0B21F8F2D843742 /* DecisionSheetView.swift */,
 			);
 			path = UI;
-			sourceTree = "<group>";
-		};
-		B6BB04AD00E18795AFDB886E /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				0ECE63E0D465D5DF4EDCD0D8 /* LinkLoom.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		D57302292C5D15B8FEC3E8C6 /* Core */ = {
@@ -78,7 +73,6 @@
 			isa = PBXGroup;
 			children = (
 				7F00A6F29FAA0F9775F431C2 /* LinkLoom */,
-				B6BB04AD00E18795AFDB886E /* Products */,
 			);
 			sourceTree = "<group>";
 		};
@@ -99,7 +93,7 @@
 			packageProductDependencies = (
 			);
 			productName = LinkLoom;
-			productReference = 0ECE63E0D465D5DF4EDCD0D8 /* LinkLoom.app */;
+			productReference = 2DD5BB312F7AC2D3006F988C /* LinkLoom.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -126,7 +120,7 @@
 			mainGroup = EDC79694E10466ACF71A8B24;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = B6BB04AD00E18795AFDB886E /* Products */;
+			productRefGroup = EDC79694E10466ACF71A8B24;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -140,6 +134,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2DD5BB322F7AC3FF006F988C /* LinkLoom.icon in Sources */,
 				17F935FCBD1B83A425FC2207 /* BrowserApp.swift in Sources */,
 				CF89A3280A7D36FEAD52F27B /* BrowserDiscoveryService.swift in Sources */,
 				B4C5F46F642A72AA6A8A184A /* BrowserLauncher.swift in Sources */,
@@ -156,14 +151,18 @@
 		28DE662EB583CF7D1F6A0C05 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = LinkLoom;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = LinkLoom/LinkLoom.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LinkLoom/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LinkLoom;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -238,14 +237,18 @@
 		AE9C14E3D582197AB92E73D6 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = LinkLoom;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CODE_SIGN_ENTITLEMENTS = LinkLoom/LinkLoom.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LinkLoom/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LinkLoom;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
