@@ -7,9 +7,11 @@ struct LinkLoomApp: App {
     @StateObject private var coordinator = URLDispatchCoordinator.shared
     
     var body: some Scene {
-        MenuBarExtra("LinkLoom", systemImage: "link") {
+        MenuBarExtra {
             MenuContentView()
                 .environmentObject(coordinator)
+        } label: {
+            Image(systemName: "link")
         }
         
         Settings {
@@ -62,14 +64,8 @@ struct MenuContentView: View {
                 coordinator.refreshDefaultBrowserState()
             }
             
-            if #available(macOS 14, *) {
-                SettingsLink {
-                    Text("Open Settings")
-                }
-            } else {
-                Button("Open Settings") {
-                    NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
-                }
+            Button("Open Settings") {
+                coordinator.openSettingsWindow()
             }
             
             Divider()

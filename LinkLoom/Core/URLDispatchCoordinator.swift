@@ -18,6 +18,7 @@ final class URLDispatchCoordinator: NSObject, ObservableObject, NSWindowDelegate
     private var isRefreshingBrowsers = false
     private var ownBundleIdentifier: String?
     private var decisionPanel: NSPanel?
+    private var settingsWindowController: NSWindowController?
     
     init(
         discoveryService: BrowserDiscoveryProviding = BrowserDiscoveryService(),
@@ -103,6 +104,35 @@ final class URLDispatchCoordinator: NSObject, ObservableObject, NSWindowDelegate
             lastErrorMessage = "Failed to set LinkLoom as default browser. Check system permissions."
         }
         refreshDefaultBrowserState()
+    }
+
+    func openSettingsWindow() {
+        if let settingsWindow = settingsWindowController?.window {
+            settingsWindow.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+
+        let settingsView = SettingsView()
+            .environmentObject(self)
+
+        let window = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 500, height: 280),
+            styleMask: [.titled, .closable, .miniaturizable],
+            backing: .buffered,
+            defer: false
+        )
+        window.title = "LinkLoom Settings"
+        window.center()
+        window.isReleasedWhenClosed = false
+        window.contentView = NSHostingView(rootView: settingsView)
+
+        let controller = NSWindowController(window: window)
+        settingsWindowController = controller
+
+        controller.showWindow(nil)
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
     }
     
     private func presentNextIfNeeded() {

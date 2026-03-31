@@ -8,13 +8,16 @@ struct DecisionSheetView: View {
     @State private var selectedBrowserID: String?
     @FocusState private var isBrowserListFocused: Bool
     
-    private var hostText: String {
-        decision.url.host() ?? decision.url.absoluteString
+    private var fullURLText: String {
+        decision.url.absoluteString
     }
-    
-    private var pathText: String {
-        let p = decision.url.path(percentEncoded: false)
-        return p.isEmpty ? "/" : p
+
+    private var hostLabelText: String {
+        decision.url.host() ?? "Web Link"
+    }
+
+    private var schemeLabelText: String {
+        (decision.url.scheme ?? "web").uppercased()
     }
     
     private var selectedBrowser: BrowserApp? {
@@ -35,21 +38,35 @@ struct DecisionSheetView: View {
     }
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 16) {
             Text("Choose Browser")
                 .font(.system(size: 22, weight: .semibold, design: .rounded))
-            
-            VStack(alignment: .leading, spacing: 4) {
-                Text(hostText)
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                Text(pathText)
+
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    Text(schemeLabelText)
+                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(Color.primary.opacity(0.08), in: Capsule())
+
+                    Text(hostLabelText)
+                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+
+                Text(fullURLText)
                     .font(.system(size: 12, weight: .regular, design: .monospaced))
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
                     .truncationMode(.middle)
+                    .textSelection(.enabled)
             }
+            .padding(12)
+            .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             
             if let message = coordinator.lastErrorMessage {
                 Text(message)
@@ -69,17 +86,25 @@ struct DecisionSheetView: View {
             } else {
                 List(selection: $selectedBrowserID) {
                     ForEach(coordinator.availableBrowsers) { browser in
-                        HStack(spacing: 10) {
+                        HStack(spacing: 12) {
                             Image(nsImage: browser.icon)
                                 .resizable()
-                                .frame(width: 20, height: 20)
-                            VStack(alignment: .leading, spacing: 2) {
+                                .interpolation(.high)
+                                .frame(width: 22, height: 22)
+                                .padding(6)
+                                .background(Color.primary.opacity(0.06), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+
+                            VStack(alignment: .leading, spacing: 3) {
                                 Text(browser.name)
+                                    .font(.system(size: 13, weight: .semibold, design: .rounded))
                                 Text(browser.bundleIdentifier)
                                     .font(.system(size: 11, weight: .regular, design: .monospaced))
                                     .foregroundStyle(.secondary)
                             }
+
+                            Spacer(minLength: 0)
                         }
+                        .padding(.vertical, 2)
                         .tag(browser.id)
                     }
                 }
@@ -112,7 +137,7 @@ struct DecisionSheetView: View {
                 isBrowserListFocused = true
             }
         }
-        .onChange(of: coordinator.availableBrowsers.map(\.id).joined(separator: ",")) { _ in
+        .onChange(of: coordinator.availableBrowsers.map { $0.id }.joined(separator: ",")) { _ in
             applyDefaultSelectionIfNeeded()
             DispatchQueue.main.async {
                 isBrowserListFocused = true

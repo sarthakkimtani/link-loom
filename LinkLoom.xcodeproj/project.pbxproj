@@ -21,7 +21,7 @@
 		04D43E2EA15B3CA280039258 /* BrowserApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserApp.swift; sourceTree = "<group>"; };
 		20A94E621BEED698E5F5A348 /* URLDispatchCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLDispatchCoordinator.swift; sourceTree = "<group>"; };
 		2D591BEA2F7AA5A000DEC719 /* LinkLoom.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = LinkLoom.icon; sourceTree = "<group>"; };
-		2DD5BB312F7AC2D3006F988C /* LinkLoom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = LinkLoom.app; path = /Users/sarthak/Development/Apple/LinkLoom/build/Debug/LinkLoom.app; sourceTree = "<absolute>"; };
+		2D6435AA2F7C15C20077B8F1 /* LinkLoom.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = LinkLoom.app; path = /Users/sarthak/Development/Apple/LinkLoom/build/Debug/LinkLoom.app; sourceTree = "<absolute>"; };
 		3FAACED034097E9992200F02 /* BrowserLauncher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserLauncher.swift; sourceTree = "<group>"; };
 		477D7E02A0B21F8F2D843742 /* DecisionSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecisionSheetView.swift; sourceTree = "<group>"; };
 		5788A5F1CE755A51120077E8 /* BrowserDiscoveryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserDiscoveryService.swift; sourceTree = "<group>"; };
@@ -93,7 +93,7 @@
 			packageProductDependencies = (
 			);
 			productName = LinkLoom;
-			productReference = 2DD5BB312F7AC2D3006F988C /* LinkLoom.app */;
+			productReference = 2D6435AA2F7C15C20077B8F1 /* LinkLoom.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
